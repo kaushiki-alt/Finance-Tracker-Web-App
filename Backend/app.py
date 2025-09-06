@@ -144,7 +144,7 @@ def show_transactions():
     result = [{
         "id": transaction.id,
         "amount": str(transaction.amount), # Convert Decimal to string for JSON
-        "date": transaction.date.strftime("%d-%m-%Y"),  # Only date, no time
+        "date": transaction.date.strftime("%Y-%m-%d"),  # Only date, no time
         "type": transaction.type,
     } for transaction in transactions]
 
@@ -201,8 +201,8 @@ def notes():
         {
             'id' : note.id,
             'content': note.content,
-            'created_at' : note.created_at.strftime('%d-%m-%Y'),
-            'created_for': note.created_for.strftime('%d-%m-%Y'),
+            'created_at' : note.created_at.strftime('%Y-%m-%d'),
+            'created_for': note.created_for.strftime('%Y-%m-%d'),
         } for note in notes
     ]
 
@@ -220,7 +220,7 @@ def add_note():
         user_id = user_id,
         content =  str(data['content']),
         created_at =  datetime.now().date(),
-        created_for = datetime.strptime(data['created_for'], "%d-%m-%Y").date(),
+        created_for = datetime.strptime(data['created_for'], "%Y-%m-%d").date(),
     )
 
     db.session.add(notes)

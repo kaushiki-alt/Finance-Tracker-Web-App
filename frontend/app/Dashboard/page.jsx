@@ -190,39 +190,6 @@ const page = () => {
     }
   };
 
-  const add_notes = async (e) => {
-    e.preventDefault();
-
-    const note = {
-      content : content,
-      created_for : createdFor,
-    }
-
-            const token = localStorage.getItem("access_token");
-        try {
-            const response = await fetch(`${API_BASE_URL}/notes`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Authorization': `Bearer ${token}`
-                },
-                body: JSON.stringify(note)
-            });
-
-            const result = await response.json();
-            if (response.ok) {
-                console.log("Note added successfully");
-                // Clear form after successful submission
-                setContent('');
-                setCreatedFor('');
-            } else {
-                console.log("Something went wrong !", result);
-            }
-        } catch (err) {
-            console.error('Network Error:', err);
-        }
-
-  }
 
   useEffect(() => {
     userInfo();
@@ -313,7 +280,7 @@ const page = () => {
           </div>
         </div>
 
-        <div className="section-3 flex gap-4 overflow-hidden w-full">
+        <div className="section-3 flex gap-4 overflow-hidden w-full h-[50vh] mb-3">
           <div className="transaction-card w-[60%] rounded-lg p-4 bg-bg-secondary flex flex-col">
             <div className="title-bar flex text-xl text-text-primary font-medium justify-between">
               <div>Recent Transactions</div>
@@ -323,19 +290,20 @@ const page = () => {
               </Link>
             </div>
 
-            <div className="transaction-list flex flex-col gap-2 py-4 px-5 my-2 rounded-md text-text-secondary text-[18px]">
+            <div className="transaction-list flex flex-col gap-2 py-4 px-5 my-2 rounded-md text-text-secondary text-[18px] overflow-y-scroll">
               <div className="grid grid-cols-[1fr_1fr_auto] text-lg items-center text-text-secondary/70 px-4 mb-1">
                 <div>Date</div>
                 <div>Type</div>
                 <div className="justify-self-end">Amount</div>
               </div>
-              {transactions.slice(0, 3).map((t, i) => {
+              {transactions.slice(0, 4).map((t, i) => {
                 const isIncome = (t.type || '').toLowerCase() === 'income';
                 const amountColor = isIncome ? 'text-status-success' : 'text-status-fail';
                 const badgeColor = isIncome ? 'bg-status-success/15 text-status-success' : 'bg-status-fail/15 text-status-fail';
                 const formattedAmount = `₹${Number(t.amount).toLocaleString('en-IN')}`;
                 const formattedDate = t.date ? new Date(t.date).toLocaleDateString() : '';
                 return (
+
                   <div
                     key={t.id ?? i}
                     className="grid grid-cols-[1fr_1fr_auto] items-center gap-4 px-4 py-3 rounded-md bg-gray4/5 hover:bg-gray4/10 transition-colors"
@@ -354,18 +322,21 @@ const page = () => {
               })}
             </div>
           </div>
-          <div className="notes-card rounded-lg p-4 bg-bg-secondary flex flex-col w-[40%]">
+          <div className="notes-card rounded-lg p-4 bg-bg-secondary flex flex-col w-[40%] ">
             <div className="title text-xl text-text-primary font-medium">Notes to remember</div>
-              {notes.map((note) => {
-                return (
-                  <>
-                  <div className="flex justify-between">
-              <div className="date">{note.created_for}</div>
-              <div className="content">{note.content}</div>
+            <div className=' overflow-y-auto h-full mt-1'>
+              <div className="notes-list grid grid-cols-1 grid-rows-2 gap-4 py-4 px-5 mb-2 rounded-md text-text-secondary text-[18px]">
+                {notes.slice(0, 4).map((note) => {
+                  return (
+                    <div key={note.id} className="flex flex-col px-4 py-3 rounded-md bg-gray4/5 hover:bg-gray4/10 transition-colors overflow-y-scroll">
+                      <div className="date text-text-secondary">{note.created_for}</div>
+                      <div className="separator border-1 border-t-gray4 opacity-10 mt-1 mb-3"></div>
+                      <div className="content text-text-primary">{note.content}</div>
+                    </div>
+                  )
+                })}
+              </div>
             </div>
-              </>
-                )
-              })}
 
           </div>
         </div>

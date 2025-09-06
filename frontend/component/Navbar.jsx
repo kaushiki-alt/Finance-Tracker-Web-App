@@ -19,22 +19,25 @@ const Navbar = () => {
                         </div>
                         <div className="transaction-list">
                             <Link href="/transactions" aria-label='Access the transactions'>
-                            <Image src='\svgs\Transaction.svg' width={24} height={24} alt='dashboard' className='shadow-sm hover:shadow-lg transition-shadow'></Image>
+                                <Image src='\svgs\Transaction.svg' width={24} height={24} alt='dashboard' className='shadow-sm hover:shadow-lg transition-shadow'></Image>
                             </Link>
                         </div>
                         <div className="transaction-add">
-                            <Link href = "/add-transaction" aria-label = "Add new transactions">
-                            <Image src='\svgs\Add.svg' width={24} height={24} alt='dashboard' className='shadow-sm hover:shadow-lg transition-shadow'></Image>
+                            <Link href="/add-transaction" aria-label="Add new transactions">
+                                <Image src='\svgs\Add.svg' width={24} height={24} alt='dashboard' className='shadow-sm hover:shadow-lg transition-shadow'></Image>
                             </Link>
                         </div>
 
                         <div className="graphs">
-                        <Link href='/graphs' aria-label='Go to Graphs'>
-                            <Image src='\svgs\Graphs.svg' width={24} height={24} alt='dashboard' className='shadow-sm hover:shadow-lg transition-shadow'></Image>
-                        </Link>
+                            <Link href='/graphs' aria-label='Go to Graphs'>
+                                <Image src='\svgs\Graphs.svg' width={24} height={24} alt='dashboard' className='shadow-sm hover:shadow-lg transition-shadow'></Image>
+                            </Link>
                         </div>
+
                         <div className="wallet">
-                            <Image src='\svgs\Budget.svg' width={24} height={24} alt='dashboard' className='shadow-sm hover:shadow-lg transition-shadow'></Image>
+                            <Link href='/notes' aria-label='go to notes'>
+                                <Image src='\svgs\Budget.svg' width={24} height={24} alt='dashboard' className='shadow-sm hover:shadow-lg transition-shadow'></Image>
+                            </Link>
                         </div>
                     </div>
                     <div className="separator border-1 border-t-gray4 opacity-10"></div>
