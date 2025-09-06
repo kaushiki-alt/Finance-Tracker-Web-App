@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+/* ===== DARK MODE COLORS (DEFAULT) ===== */
+
+
+@theme {
+  /* Background Colors */
+  --color-bg-primary: #212121;
+  --color-bg-card: #1f2937;
+  --color-bg-secondary: #333333;
+  --color-bg-navbar: #1A1A1A;
+
+  /* Text Colors */
+  --color-text-primary: #f0f2f5;
+  --color-text-secondary: #9ca3af;
+
+  /*grays*/
+  --color-gray1: #000000;
+  --color-gray2: #2B2B2B;
+  --color-gray4: #ffffff;
+
+  /* Border Colors */
+  --color-border-subtle: #374151;
+  --color-border-fields: #444444;
+
+  /* CTA Colors */
+  --color-cta-primary: #2196f3;
+  --color-cta-secondary: #00cfff;
+  --color-cta-primary-hover: #60a5fa;
+  --color-cta-secondary-hover: #22d3ee;
+
+  /* Status Colors */
+  --color-status-success: #10b981;
+  --color-status-fail: #ef4444;
+  --color-status-warning: #f59e0b;
+  --color-status-success-hover: #34d399;
+  --color-status-fail-hover: #f87171;
+  --color-status-warning-hover: #fbbf24;
+
+  /* Icons */
+  --color-icons-primary: #b0b0b0;
+
+  /* Shadows for Dark Mode */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.4), 0 4px 6px -4px rgb(0 0 0 / 0.4);
+}
+
+[data-theme="light"] {
+  /* ===== LIGHT MODE COLORS ===== */
+  /* Background Colors */
+  --color-bg-primary: #ffffff;
+  --color-bg-card: #f8fafc;
+  --color-bg-secondary: #f1f5f9;
+  /* --color-bg-navbar: ; */
+
+  /* Text Colors */
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #64748b;
+
+  /*Grays*/
+  --color-gray1: #ffffff;
+  --color-gray2: #f4f4f4;
+  --color-gray4: #000000;
+
+  /* Border Colors */
+  --color-border-subtle: #e2e8f0;
+  --color-border-fields: #cbd5e1;
+
+  /* CTA Colors */
+  --color-cta-primary: #2196f3;
+  --color-cta-secondary: #00cfff;
+  --color-cta-primary-hover: #1976d2;
+  --color-cta-secondary-hover: #00b8d4;
+
+  /* Status Colors */
+  --color-status-success: #10b981;
+  --color-status-fail: #ef4444;
+  --color-status-warning: #f59e0b;
+  --color-status-success-hover: #059669;
+  --color-status-fail-hover: #dc2626;
+  --color-status-warning-hover: #d97706;
+
+  /* Icons */
+  --color-icons-primary: #475569;
+
+  /* Shadows for Light Mode */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+
+/* Chrome, Safari, Edge */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Chrome, Safari, Edge */
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;  /* removes default look */
+}
+
+select option {
+  background-color: var(--color-border-fields);  /* dropdown list background */
+  color: var(--color-text-primary);             /* option text color */
+  padding: 8px;             /* only works in some browsers */
+}
+
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  position: relative;
+  display: inline-block;
+}
+
+/* Custom calendar icon for date inputs */
+input[type="date"] {
+  position: relative;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  background: url("/basicIcons/calendar.svg");
+  background-size: 20px;
+  cursor: pointer;
+  opacity: 1;
+  color: var(--color-cta-primary);
+}
+
