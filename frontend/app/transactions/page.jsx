@@ -71,9 +71,6 @@ const page = () => {
     setType(selected?.type || '');
     setId(selected?.id || '')
   }
-  useEffect(() => {
-    fetch_transactions();
-  }, [])
 
     const handleDelete = async (e, idToDelete) => {
     e.preventDefault()
@@ -133,6 +130,9 @@ const page = () => {
     }
   }
 
+  useEffect(() => {
+    fetch_transactions();
+  }, [])
 
 
 

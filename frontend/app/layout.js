@@ -1,6 +1,7 @@
 import { Nunito, Poppins } from 'next/font/google';
+import { ThemeProvider } from "next-themes";
 import "./globals.css";
-// import { ThemeProvider } from '@/context/themeContext';
+
 // Configure the fonts. You can specify weights, subsets, and display.
 // const nunito = Nunito({
 //   subsets: ['latin'],
@@ -23,9 +24,11 @@ export const metadata = {
 export default function RootLayout({ children }) {
 
   return (
-    <html lang="en" data-theme="dark">
+    <html lang="en" suppressHydrationWarning>
       <body className={`bg-bg-primary`}>
-{children}
+<ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+            {children}
+        </ThemeProvider>
       </body>
     </html>
   );

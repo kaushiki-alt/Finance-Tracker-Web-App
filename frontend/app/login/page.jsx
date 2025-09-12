@@ -140,7 +140,7 @@ const LoginForm = () => {
             <div className='pt-2'>
               <button
                 type='submit'
-                className='bg-cta-primary text-gray4 w-full font-bold h-[56px] text-lg rounded-[10px] transition-all duration-200 hover:opacity-90'
+                className='bg-cta-primary text-gray1 w-full font-bold h-[56px] text-lg rounded-[10px] transition-all duration-200 hover:opacity-90'
               >
                 Sign in
               </button>

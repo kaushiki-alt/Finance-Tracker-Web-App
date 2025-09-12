@@ -1,7 +1,9 @@
 "use client"
+
+import ForwardIcon from '@/public/basicIcons/next.svg'
 import React, { useEffect, useState } from 'react'
-import Navbar from '../../component/Navbar'
 import Image from 'next/image'
+import Navbar from '../../component/Navbar'
 import Link from 'next/link'
 import { LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
 import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
@@ -12,9 +14,6 @@ const API_BASE_URL = 'http://localhost:5000'
 const page = () => {
   const [transactions, setTransactions] = useState([])
   const [notes, setNotes] = useState([])
-  // notes state
-  const [content, setContent] = useState('')
-  const [createdFor, setCreatedFor] = useState('')
   const [username, setUsername] = useState("");
   const [initialBalance, setInitialBalance] = useState(0)
   const [balance, setBalance] = useState(0)
@@ -285,7 +284,7 @@ const page = () => {
             <div className="title-bar flex text-xl text-text-primary font-medium justify-between">
               <div>Recent Transactions</div>
               <Link href={"/transactions"} className='text-text-primary'>
-                <Image src="\Basic icons\next.svg" width={20} height={20} alt='next'></Image>
+                <Image src={ForwardIcon} width={20} height={20} alt='next' className="icon-primary" />
 
               </Link>
             </div>
@@ -323,12 +322,17 @@ const page = () => {
             </div>
           </div>
           <div className="notes-card rounded-lg p-4 bg-bg-secondary flex flex-col w-[40%] ">
-            <div className="title text-xl text-text-primary font-medium">Notes to remember</div>
+            <div className="title-bar flex text-xl text-text-primary font-medium justify-between">
+              <div>Notes to Remember</div>
+              <Link href={"/notes"} className='text-text-primary'>
+                <Image src={ForwardIcon} width={20} height={20} alt='next' className="icon-primary" />
+              </Link>
+            </div>
             <div className=' overflow-y-auto h-full mt-1'>
-              <div className="notes-list grid grid-cols-1 grid-rows-2 gap-4 py-4 px-5 mb-2 rounded-md text-text-secondary text-[18px]">
+              <div className="notes-list grid gap-4 py-4 px-5 mb-2 rounded-md text-text-secondary text-[18px]">
                 {notes.slice(0, 4).map((note) => {
                   return (
-                    <div key={note.id} className="flex flex-col px-4 py-3 rounded-md bg-gray4/5 hover:bg-gray4/10 transition-colors overflow-y-scroll">
+                    <div key={note.id} className="flex flex-col px-4 py-3 rounded-md bg-gray4/5 hover:bg-gray4/10 transition-colors h-[100px] overflow-y-scroll">
                       <div className="date text-text-secondary">{note.created_for}</div>
                       <div className="separator border-1 border-t-gray4 opacity-10 mt-1 mb-3"></div>
                       <div className="content text-text-primary">{note.content}</div>

@@ -162,21 +162,23 @@ def edit_transaction(id):
 
     data = request.get_json()
 
-    try:
-        if 'amount' in data:
+    if 'amount' in data:
+        try:
             transaction.amount = Decimal(data['amount'])
-        if 'type' in data and data['type'] in ['income', 'expense']:
-            transaction.type = data['type']
-        if 'date' in data:
+        except (ValueError, TypeError):
+            return jsonify({"error": "Invalid amount format."}), 400
+    if 'type' in data:
+        if data['type'] not in ['income', 'expense']:
+            return jsonify({"error": "Type must be 'income' or 'expense'"}), 400
+        transaction.type = data['type']
+    if 'date' in data:
+        try:
             transaction.date = datetime.strptime(data['date'], "%Y-%m-%d").date()
-    except (ValueError, TypeError):
-        return jsonify({"error": "Invalid data format provided."}), 400
-    except Exception:
-        return jsonify({"error": "An unexpected error occurred."}), 500
+        except (ValueError, TypeError):
+            return jsonify({"error": "Invalid date format."}), 400
 
     db.session.commit()
     return jsonify({"message": "Transaction updated successfully"}), 200
-
 # transaction route --- delete the transactions
 @app.route('/transactions/<int:id>', methods = ["DELETE"])
 @jwt_required()
@@ -185,11 +187,11 @@ def delete_transaction(id):
     # Ensure the user can only delete their own transactions
     transaction = Transactions.query.filter_by(id=id, user_id=user_id).first()
     if not transaction:
-        return jsonify({"error": "Transaction not found"}), 404
+        return jsonify({"error": "Note not found"}), 404
 
     db.session.delete(transaction)
     db.session.commit()
-    return jsonify({"message": "Transaction deleted successfully"}), 200
+    return jsonify({"message": "Note deleted successfully"}), 200
 
 @app.route('/notes', methods = ['GET'])
 @jwt_required()
@@ -231,6 +233,45 @@ def add_note():
         created_at = notes.created_at.isoformat(),
         created_for = notes.created_for.isoformat(),
 )
+
+
+@app.route('/notes/<int:id>', methods = ["PUT"])
+@jwt_required()
+def edit_note(id):
+    user_id = get_jwt_identity()
+    # Ensure the user can only edit their own notes
+    note = Notes.query.filter_by(id=id, user_id=user_id).first()
+    if not note:
+        return jsonify({"error": "note not found"}), 404
+
+    data = request.get_json()
+
+    try:
+        if 'content' in data:
+            note.content = str(data['content'])
+        if 'created_for' in data:
+            note.created_for = datetime.strptime(data['created_for'], "%Y-%m-%d").date()
+    except (ValueError, TypeError):
+        return jsonify({"error": "Invalid data format provided."}), 400
+    except Exception:
+        return jsonify({"error": "An unexpected error occurred."}), 500
+
+    db.session.commit()
+    return jsonify({"message": "Note updated successfully"}), 200
+
+# note route --- delete the notes
+@app.route('/notes/<int:id>', methods = ["DELETE"])
+@jwt_required()
+def delete_note(id):
+    user_id = get_jwt_identity()
+    # Ensure the user can only delete their own notes
+    note = Notes.query.filter_by(id=id, user_id=user_id).first()
+    if not note:
+        return jsonify({"error": "note not found"}), 404
+
+    db.session.delete(note)
+    db.session.commit()
+    return jsonify({"message": "note deleted successfully"}), 200
 
 
 
